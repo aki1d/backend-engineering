@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- Build stage: compile and package with the Maven wrapper --------------------------------
-FROM eclipse-temurin:21-jdk AS build
+FROM eclipse-temurin:25-jdk AS build
 # Without unzip, mvnw downloads the .tar.gz distribution, which does not match the pinned
 # SHA-256 of the .zip in .mvn/wrapper/maven-wrapper.properties.
 RUN apt-get update \
@@ -18,7 +18,7 @@ RUN ./mvnw -B -q package -DskipTests -Dspotless.check.skip=true -Dcheckstyle.ski
  && java -Djarmode=tools -jar target/backend-engineering-*.jar extract --layers --launcher --destination extracted
 
 # ---- Runtime stage: JRE only, non-root, layered for small incremental pulls ----------------
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 RUN addgroup -S app && adduser -S app -G app
 WORKDIR /app
 COPY --from=build /workspace/extracted/dependencies/ ./
