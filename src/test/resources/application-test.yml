@@ -1,0 +1,29 @@
+app:
+  jwt:
+    secret: test-secret-that-is-only-used-by-automated-tests-0123456789
+  rate-limit:
+    default-capacity: 10000
+    default-refill-per-second: 10000
+    login-capacity: 10000
+    login-refill-per-second: 10000
+  outbox:
+    poll-interval-ms: 200
+  jobs:
+    poll-interval-ms: 200
+  files:
+    storage-root: ${java.io.tmpdir}/backend-engineering-test-files
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      payment-gateway:
+        wait-duration-in-open-state: 60s
+  retry:
+    instances:
+      payment-gateway:
+        wait-duration: 10ms
+
+logging:
+  structured:
+    format:
+      console: ""
