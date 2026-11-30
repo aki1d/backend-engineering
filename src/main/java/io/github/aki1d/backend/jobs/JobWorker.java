@@ -5,10 +5,10 @@ import java.time.Clock;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Function;
-import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,8 +36,7 @@ class JobWorker {
   private final int batchSize;
   private final Duration lease;
   private final BackoffPolicy backoff =
-      new BackoffPolicy(
-          Duration.ofSeconds(2), Duration.ofMinutes(10), RandomGenerator.getDefault());
+      new BackoffPolicy(Duration.ofSeconds(2), Duration.ofMinutes(10), new Random());
 
   JobWorker(
       JobRepository jobs,
