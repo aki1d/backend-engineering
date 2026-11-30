@@ -7,6 +7,8 @@ import io.github.aki1d.backend.payments.PaymentGatewayUnavailableException;
 import io.github.aki1d.backend.shared.ApiException;
 import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -22,6 +24,8 @@ import org.springframework.stereotype.Service;
  */
 @Service
 class OrderPaymentService {
+
+  private static final Logger log = LoggerFactory.getLogger(OrderPaymentService.class);
 
   private final OrderService orders;
   private final PaymentGatewayClient gateway;
@@ -43,6 +47,7 @@ class OrderPaymentService {
     } catch (PaymentDeclinedException e) {
       throw new ApiException(HttpStatus.PAYMENT_REQUIRED, "payment-declined", e.getMessage());
     } catch (PaymentGatewayUnavailableException | CallNotPermittedException e) {
+      log.warn("Payment for order {} failed: provider unavailable", orderId, e);
       throw new ApiException(
           HttpStatus.SERVICE_UNAVAILABLE,
           "payment-unavailable",

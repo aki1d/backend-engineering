@@ -38,9 +38,15 @@ public class PaymentGatewayClient {
       PaymentProperties properties,
       CircuitBreakerRegistry circuitBreakers,
       RetryRegistry retries) {
+    // HTTP/1.1 explicitly: the JDK client defaults to HTTP/2 and, over plain HTTP, tries an h2c
+    // upgrade on POST requests with a body, which some servers answer by resetting the stream.
+    // Over HTTPS the protocol is negotiated with ALPN instead.
     JdkClientHttpRequestFactory requestFactory =
         new JdkClientHttpRequestFactory(
-            HttpClient.newBuilder().connectTimeout(properties.connectTimeout()).build());
+            HttpClient.newBuilder()
+                .version(HttpClient.Version.HTTP_1_1)
+                .connectTimeout(properties.connectTimeout())
+                .build());
     requestFactory.setReadTimeout(properties.readTimeout());
     this.restClient = builder.baseUrl(properties.baseUrl()).requestFactory(requestFactory).build();
     this.circuitBreaker = circuitBreakers.circuitBreaker(RESILIENCE_NAME);
