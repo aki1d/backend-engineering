@@ -4,7 +4,7 @@ CREATE TABLE products (
     name        VARCHAR(200)   NOT NULL,
     category    VARCHAR(64)    NOT NULL,
     price       NUMERIC(12, 2) NOT NULL CHECK (price >= 0),
-    currency    CHAR(3)        NOT NULL,
+    currency    VARCHAR(3)        NOT NULL,
     stock       INTEGER        NOT NULL CHECK (stock >= 0),
     active      BOOLEAN        NOT NULL DEFAULT TRUE,
     version     BIGINT         NOT NULL DEFAULT 0,

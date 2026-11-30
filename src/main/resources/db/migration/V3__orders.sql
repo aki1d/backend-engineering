@@ -3,7 +3,7 @@ CREATE TABLE orders (
     customer_id  UUID           NOT NULL REFERENCES users (id),
     status       VARCHAR(20)    NOT NULL CHECK (status IN ('PLACED', 'PAID', 'CANCELLED')),
     total        NUMERIC(14, 2) NOT NULL,
-    currency     CHAR(3)        NOT NULL,
+    currency     VARCHAR(3)        NOT NULL,
     version      BIGINT         NOT NULL DEFAULT 0,
     created_at   TIMESTAMPTZ    NOT NULL
 );
@@ -22,7 +22,7 @@ CREATE INDEX ix_order_lines_order ON order_lines (order_id);
 CREATE TABLE idempotency_keys (
     user_id         UUID         NOT NULL,
     idempotency_key VARCHAR(100) NOT NULL,
-    request_hash    CHAR(64)     NOT NULL,
+    request_hash    VARCHAR(64)     NOT NULL,
     -- Deferred so the key can be claimed first (blocking concurrent duplicates) and the order
     -- inserted afterwards in the same transaction.
     order_id        UUID         NOT NULL REFERENCES orders (id) DEFERRABLE INITIALLY DEFERRED,
