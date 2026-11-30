@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      spring:
+        patterns: ["org.springframework*", "io.github.resilience4j*", "org.springdoc*"]
+      test-dependencies:
+        patterns: ["org.testcontainers*", "org.wiremock*", "com.tngtech.archunit*"]
+      build-plugins:
+        patterns: ["*plugin*", "com.puppycrawl.tools*", "com.diffplug*"]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
