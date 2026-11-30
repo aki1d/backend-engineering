@@ -24,7 +24,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.MediaType;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.messaging.converter.ByteArrayMessageConverter;
+import org.springframework.messaging.converter.SimpleMessageConverter;
 import org.springframework.messaging.simp.stomp.StompFrameHandler;
 import org.springframework.messaging.simp.stomp.StompHeaders;
 import org.springframework.messaging.simp.stomp.StompSession;
@@ -126,7 +126,8 @@ class OrderEventFlowIT extends IntegrationTest {
 
   private StompSession connect(TestUser user, BlockingQueue<String> sink) throws Exception {
     WebSocketStompClient client = new WebSocketStompClient(new StandardWebSocketClient());
-    client.setMessageConverter(new ByteArrayMessageConverter());
+    // Passes the raw bytes through: ByteArrayMessageConverter would reject application/json.
+    client.setMessageConverter(new SimpleMessageConverter());
     StompHeaders connectHeaders = new StompHeaders();
     connectHeaders.add("Authorization", "Bearer " + user.accessToken());
     StompSession session =

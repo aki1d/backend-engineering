@@ -69,9 +69,21 @@ class OrderEventsListener {
               return true;
             });
     if (Boolean.TRUE.equals(firstDelivery)) {
-      notifier.publish(event);
+      pushBestEffort(event);
     } else {
       log.info("Skipping already processed event {}", event.eventId());
+    }
+  }
+
+  /**
+   * A failed push must not fail the record: Kafka would redeliver it, the dedup check would skip
+   * it, and the push would be lost anyway, after pointless retries.
+   */
+  private void pushBestEffort(OrderNotification event) {
+    try {
+      notifier.publish(event);
+    } catch (RuntimeException e) {
+      log.warn("WebSocket push for event {} failed", event.eventId(), e);
     }
   }
 }
