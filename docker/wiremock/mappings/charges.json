@@ -1,0 +1,8 @@
+{
+  "request": { "method": "POST", "urlPath": "/charges" },
+  "response": {
+    "status": 201,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "chargeId": "ch_local_demo", "status": "SUCCEEDED" }
+  }
+}
