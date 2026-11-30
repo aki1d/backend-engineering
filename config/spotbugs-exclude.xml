@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every exclusion is deliberate and explained. Do not add blanket exclusions. -->
+<FindBugsFilter>
+  <!--
+    EI_EXPOSE_REP / EI_EXPOSE_REP2: Spring injects shared collaborators (repositories, templates,
+    registries) through constructors, and JPA entities hand out their associations by design.
+    Copying them would break the framework contract, not make the code safer.
+  -->
+  <Match>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+  </Match>
+  <!-- Rethrowing translated exceptions is the purpose of the exception handlers and clients. -->
+  <Match>
+    <Bug pattern="THROWS_METHOD_THROWS_RUNTIMEEXCEPTION"/>
+  </Match>
+  <!--
+    SPRING_ENDPOINT: an informational "this is an endpoint" marker from find-sec-bugs style
+    detectors; every endpoint is covered by the security configuration and tests instead.
+  -->
+  <Match>
+    <Bug pattern="SPRING_ENDPOINT"/>
+  </Match>
+  <!--
+    False positive: the X-Request-Id value is echoed only after matching [A-Za-z0-9-]{8,64},
+    which excludes CR/LF, so header injection is impossible. The detector cannot see the check.
+  -->
+  <Match>
+    <Class name="io.github.aki1d.backend.shared.RequestIdFilter"/>
+    <Bug pattern="HRS_REQUEST_PARAMETER_TO_HTTP_HEADER"/>
+  </Match>
+  <!-- Test code. -->
+  <Match>
+    <Class name="~.*(Test|IT)(\$.*)?"/>
+  </Match>
+</FindBugsFilter>
