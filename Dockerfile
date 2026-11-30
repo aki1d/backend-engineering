@@ -2,6 +2,11 @@
 
 # ---- Build stage: compile and package with the Maven wrapper --------------------------------
 FROM eclipse-temurin:21-jdk AS build
+# Without unzip, mvnw downloads the .tar.gz distribution, which does not match the pinned
+# SHA-256 of the .zip in .mvn/wrapper/maven-wrapper.properties.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends unzip \
+ && rm -rf /var/lib/apt/lists/*
 WORKDIR /workspace
 # Dependencies change less often than sources; copying the POM first keeps this layer cached.
 COPY mvnw pom.xml ./
