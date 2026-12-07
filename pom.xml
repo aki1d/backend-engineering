@@ -36,7 +36,7 @@
     <!-- 1.37+ no longer runs on JDK 21. -->
     <google-java-format.version>1.36.1</google-java-format.version>
     <checkstyle-plugin.version>3.6.0</checkstyle-plugin.version>
-    <checkstyle.version>14.4.0</checkstyle.version>
+    <checkstyle.version>14.5.0</checkstyle.version>
     <spotbugs-plugin.version>4.10.5.0</spotbugs-plugin.version>
     <jacoco.version>0.8.16</jacoco.version>
     <!-- Enforced in CI, where the Testcontainers suites run (see the "ci" profile). -->
